@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "author": "ChatGPT",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 24.04, "attrs": {} },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb1",
+      "top": -5.6,
+      "left": 289.1,
+      "attrs": { "common": "cathode" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 60.8,
+      "left": -181.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -89.8,
+      "left": 19.2,
+      "attrs": { "color": "red", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": -70.6,
+      "left": -67.2,
+      "attrs": { "color": "blue", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn3",
+      "top": -51.4,
+      "left": -182.4,
+      "attrs": { "color": "green", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "rgb1:R", "esp:18", "green", [ "v0" ] ],
+    [ "rgb1:G", "esp:19", "green", [ "v0" ] ],
+    [ "rgb1:B", "esp:21", "green", [ "v0" ] ],
+    [ "rgb1:COM", "esp:GND.2", "green", [ "v0" ] ],
+    [ "ldr1:VCC", "esp:3V3", "red", [ "h0" ] ],
+    [ "ldr1:GND", "esp:GND.1", "black", [ "h0" ] ],
+    [ "ldr1:AO", "esp:34", "green", [ "h0" ] ],
+    [ "btn1:2.l", "esp:25", "green", [ "h220.8", "v125" ] ],
+    [ "btn2:1.r", "esp:26", "green", [ "v211.2", "h153.8" ] ],
+    [ "btn2:2.r", "esp:GND.2", "green", [ "h0" ] ],
+    [ "btn1:1.l", "esp:GND.3", "green", [ "h0" ] ],
+    [ "btn3:2.r", "esp:GND.3", "green", [ "h0" ] ],
+    [ "btn3:1.r", "esp:27", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
