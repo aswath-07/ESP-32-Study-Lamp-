@@ -28,3 +28,7 @@ This repository contains an Arduino-based Study Lamp project developed using the
 ## Project Status
 
 Hardware project files uploaded for documentation and demonstration.
+
+##Wokwi Simulation link:
+
+https://wokwi.com/projects/449607442271081473
